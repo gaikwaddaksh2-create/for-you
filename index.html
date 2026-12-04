@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Favourite Person ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: #fff0f3;
+    color: #713b4c;
+    text-align: center;
+}
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+input {
+    padding: 14px;
+    border: 1px solid #e8a8b8;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 16px;
+    margin: 12px;
+}
+
+button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #e88da5;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#website {
+    display: none;
+    padding: 25px 15px;
+}
+
+.subtitle {
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #d9a3b0;
+}
+
+.message {
+    background: white;
+    padding: 25px;
+    margin: 35px auto;
+    border-radius: 20px;
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+.heart {
+    font-size: 30px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.3); }
+}
+
+footer {
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="login">
+    <h1>Hey Beautiful ❤️</h1>
+    <p>This little world is just for you and me.</p>
+
+    <input type="password" id="password"
+           placeholder="Enter our secret password">
+
+    <button onclick="unlock()">Open My World ❤️</button>
+
+    <p id="error"></p>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website">
+
+    <h1>My Favourite Girl ❤️</h1>
+
+    <p class="subtitle">
+        Every picture has a memory, and every memory has you.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <h2>My Beautiful Girl</h2>
+
+    <div class="gallery">
+        <img src="photos/photo1.jpg" alt="The Girl who makes me happy"1>
+        <img src="photos/photo2.jpg" alt="The Girl who makes me happy"2>
+        <img src="photos/photo3.jpg" alt="The Girl who makes me happy"3>
+        <img src="photos/photo4.jpg" alt="The Girl who makes me happy"3>
+        <img src="photos/photo5.jpg" alt="The Girl who makes me happy"5>
+        <img src="photos/photo6.jpg" alt="The Girl who makes me happy"6>
+        <img src="photos/photo7.jpg" alt="The Girl who makes me happy"7>
+        <img src="photos/photo8.jpg" alt="The Girl who makes me happy"8>
+    </div>
+
+    <div class="message">
+        <h2>A Little Message For You 💌</h2>
+
+        <p>
+            I don't know how to explain how special you are to me.
+            Every smile of yours makes my day better.
+            I made this little website to keep your beautiful
+            memories in one place.
+
+            No matter what happens, you will always be
+            my favourite person. ❤️
+        </p>
+
+        <h2>Forever & Always ❤️</h2>
+    </div>
+
+    <footer>
+        Made with love, just for you ❤️
+        <p>♡ You + Me ♡</p>
+    </footer>
+
+</div>
+
+<script>
+const SECRET_PASSWORD = "5711";
+
+function unlock() {
+    const entered = document.getElementById("password").value;
+
+    if (entered === SECRET_PASSWORD) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("website").style.display = "block";
+    } else {
+        document.getElementById("error").textContent =
+            "Wrong password! Try again ❤️";
+    }
+}
+</script>
+
+</body>
+</html>
